@@ -134,22 +134,49 @@
     <!-- ========== FORMULARIO ACCESIBLE (C01 P4 + C02 P1.6) ========== -->
     <section id="contacto">
       <h2>Solicita acceso o reporta un dato</h2>
+      <!-- C04 P3: validación nativa de HTML, sin JavaScript -->
       <form>
-        <label for="nombre">Nombre</label>
-        <input type="text" id="nombre" name="nombre" autocomplete="name">
+        <label for="nombre">Nombre (mín. 3 caracteres)</label>
+        <input type="text" id="nombre" name="nombre" autocomplete="name" required minlength="3">
 
         <label for="email">Correo electrónico</label>
-        <input type="email" id="email" name="email" autocomplete="email">
+        <input type="email" id="email" name="email" autocomplete="email" required>
 
+        <!-- pattern: celular peruano de 9 dígitos que empieza con 9; title explica el formato en el mensaje de error -->
+        <label for="telefono">Celular (9 dígitos)</label>
+        <input type="tel" id="telefono" name="telefono" autocomplete="tel" required pattern="9[0-9]{8}" title="9 dígitos, empezando con 9. Ejemplo: 987654321">
+
+        <!-- La primera opción con value="" + required obliga a elegir un motivo real -->
         <label for="motivo">Motivo del contacto</label>
-        <select id="motivo" name="motivo">
+        <select id="motivo" name="motivo" required>
+          <option value="">Selecciona un motivo</option>
           <option value="acceso">Solicitar acceso</option>
           <option value="dato">Reportar un dato desactualizado</option>
           <option value="sugerencia">Sugerencia</option>
         </select>
 
-        <label for="mensaje">Mensaje</label>
-        <textarea id="mensaje" name="mensaje" rows="4" placeholder="Ej.: el precio del curso de SST en el catálogo no coincide con la propuesta"></textarea>
+        <!-- HU propia 1: indicar el curso relacionado (opcional) -->
+        <label for="curso">Curso relacionado (opcional)</label>
+        <select id="curso" name="curso">
+          <option value="">Ninguno en particular</option>
+          <option value="qa-qc">Fundamentos de QA/QC en minería</option>
+          <option value="voladura">Eficiencia y seguridad en procesos de voladura</option>
+          <option value="train-the-trainer">Train the Trainer</option>
+          <option value="cierre-minas">Programa de actualización en cierre de minas y rehabilitación minera</option>
+        </select>
+
+        <!-- HU propia 2 (reto P3): fecha preferida de contacto con calendario nativo -->
+        <label for="fecha">Fecha preferida de contacto (opcional)</label>
+        <input type="date" id="fecha" name="fecha">
+
+        <label for="mensaje">Mensaje (mín. 10 caracteres)</label>
+        <textarea id="mensaje" name="mensaje" rows="4" required minlength="10" placeholder="Ej.: el precio del curso de voladura en el catálogo no coincide con la propuesta"></textarea>
+
+        <!-- El label envuelve al checkbox: hacer clic en el texto también lo marca -->
+        <label class="campo-check">
+          <input type="checkbox" id="acepto" name="acepto" required>
+          Acepto que CETEMIN Training use mis datos solo para responder esta solicitud
+        </label>
 
         <button type="submit">Enviar</button>
       </form>
