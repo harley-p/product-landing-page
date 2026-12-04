@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de cursos · Pulso Training</title>
+  <meta name="description" content="Catálogo comercial de CETEMIN Training: cursos, precios y preventa.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ========== ENCABEZADO Y NAVEGACIÓN ========== -->
+  <header>
+    <nav aria-label="Navegación principal">
+      <!-- C03 P1.1: rutas relativas a las 3 páginas + icono para FAQ -->
+      <a href="index.html" class="logo">Pulso <span>Training</span></a>
+      <a href="index.html">Inicio</a>
+      <a href="precios.html" aria-current="page">Catálogo</a>
+      <a href="index.html#contacto">Contacto</a>
+      <a href="faq.html" id="icono-faq" aria-label="Preguntas frecuentes">
+        <img src="img/faq.svg" alt="" width="24" height="24">
+      </a>
+    </nav>
+    <button type="button" id="boton-tema" aria-pressed="false">Modo oscuro</button>
+  </header>
+
+  <main>
+    <!-- C03 P1.2: encabezado de la página -->
+    <div id="content-precios">
+      <h1>Catálogo de cursos</h1>
+      <p>Así verán los asesores la oferta vigente: precio, preventa y lo esencial de cada curso, listo para enviar por WhatsApp.</p>
+      <p class="nota">Precios en soles. La preventa es el precio por inscripción anticipada.</p>
+    </div>
+
+    <!-- C03 P1.3-1.4: 4 tarjetas en Grid (1 → 2 → 4 columnas) -->
+    <div class="planes">
+      <!-- Logro 1: cada botón abre WhatsApp con el nombre del curso ya escrito -->
+      <article class="plan">
+        <h2>Fundamentos de QA/QC en minería</h2>
+        <p class="precio">S/ 950</p>
+        <ul>
+          <li>Preventa: S/ 870</li>
+          <li>48 horas · virtual</li>
+        </ul>
+        <a href="https://wa.me/51938381902?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20curso%20Fundamentos%20de%20QA%2FQC%20en%20miner%C3%ADa" class="btn" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </article>
+
+      <article class="plan">
+        <h2>Eficiencia y seguridad en procesos de voladura</h2>
+        <p class="precio">S/ 530</p>
+        <ul>
+          <li>Preventa: S/ 470</li>
+          <li>24 horas · virtual</li>
+        </ul>
+        <a href="https://wa.me/51938381902?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20curso%20Eficiencia%20y%20seguridad%20en%20procesos%20de%20voladura" class="btn" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </article>
+
+      <article class="plan">
+        <h2>Train the Trainer</h2>
+        <p class="precio">S/ 1,250</p>
+        <ul>
+          <li>Preventa: S/ 1,100</li>
+          <li>36 horas · virtual</li>
+        </ul>
+        <a href="https://wa.me/51938381902?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20curso%20Train%20the%20Trainer" class="btn" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </article>
+
+      <!-- Reto P1: tarjeta destacada con badge -->
+      <article class="plan destacado">
+        <span class="badge">Programa</span>
+        <h2>Programa de actualización en cierre de minas y rehabilitación minera</h2>
+        <p class="precio">S/ 4,000</p>
+        <ul>
+          <li>Preventa: S/ 3,000</li>
+          <li>36 horas · virtual</li>
+        </ul>
+        <a href="https://wa.me/51938381902?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20curso%20Programa%20de%20actualizaci%C3%B3n%20en%20cierre%20de%20minas%20y%20rehabilitaci%C3%B3n%20minera" class="btn" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </article>
+    </div>
+
+    <!-- C03 P1.5: auto-fit + minmax (la cantidad de sectores puede crecer) -->
+    <section class="clientes">
+      <h2>Sectores que atendemos</h2>
+      <div class="logos">
+        <div class="logo-cliente">Minería</div>
+        <div class="logo-cliente">Construcción</div>
+        <div class="logo-cliente">Energía</div>
+        <div class="logo-cliente">Hidrocarburos</div>
+        <div class="logo-cliente">Agroindustria</div>
+        <div class="logo-cliente">Transporte</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== PIE DE PÁGINA (C02 P1.5 + reto de segunda fila) ========== -->
+  <footer class="pie">
+    <!-- Fila 1: contacto a la izquierda, redes a la derecha -->
+    <div class="pie-fila">
+      <p>Contacto: <a href="mailto:rodinson.pereyra@cetemin.edu.pe">rodinson.pereyra@cetemin.edu.pe</a></p>
+      <div class="redes">
+        <a href="https://www.facebook.com/cetemintraining" aria-label="Síguenos en Facebook">
+          <img src="img/facebook.svg" alt="" width="32" height="32">
+        </a>
+        <a href="https://www.instagram.com/cetemintraining/" aria-label="Síguenos en Instagram">
+          <img src="img/instagram.svg" alt="" width="32" height="32">
+        </a>
+        <a href="https://www.linkedin.com/company/cetemin-training/" aria-label="Síguenos en LinkedIn">
+          <img src="img/linkedin.svg" alt="" width="32" height="32">
+        </a>
+        <a href="https://wa.me/51938381902" aria-label="Escríbenos por WhatsApp">
+          <img src="img/whatsapp.svg" alt="" width="32" height="32">
+        </a>
+      </div>
+    </div>
+    <!-- Fila 2 (reto P1): enlaces legales y derechos -->
+    <div class="pie-fila pie-legal">
+      <!-- TODO: reemplaza "#" por las páginas oficiales de CETEMIN si existen -->
+      <div class="pie-enlaces">
+        <a href="#">Términos y Condiciones</a>
+        <a href="#">Política de Privacidad</a>
+      </div>
+      <p><small>© 2026 CETEMIN Training · Proyecto High Potential</small></p>
+    </div>
+  </footer>
+
+  <script src="js/tema.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preguntas frecuentes · Pulso Training</title>
+  <meta name="description" content="Preguntas frecuentes sobre Pulso Training, la app de CETEMIN Training.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<!-- C03 P2: el body es el contenedor Grid con áreas nombradas -->
+<body class="faq-layout">
+
+  <!-- ========== ENCABEZADO Y NAVEGACIÓN ========== -->
+  <header>
+    <nav aria-label="Navegación principal">
+      <!-- C03 P1.1: rutas relativas a las 3 páginas + icono para FAQ -->
+      <a href="index.html" class="logo">Pulso <span>Training</span></a>
+      <a href="index.html">Inicio</a>
+      <a href="precios.html">Catálogo</a>
+      <a href="index.html#contacto">Contacto</a>
+      <a href="faq.html" id="icono-faq" aria-current="page" aria-label="Preguntas frecuentes">
+        <img src="img/faq.svg" alt="" width="24" height="24">
+      </a>
+    </nav>
+    <button type="button" id="boton-tema" aria-pressed="false">Modo oscuro</button>
+  </header>
+
+  <!-- C03 P2.1: navegación local de la página (sidebar de categorías) -->
+  <nav class="faq-nav" aria-label="Categorías de preguntas">
+    <h2>Categorías</h2>
+    <ul>
+      <li><a href="#general">General</a></li>
+      <li><a href="#catalogo">Catálogo y precios</a></li>
+      <li><a href="#soporte">Soporte</a></li>
+    </ul>
+  </nav>
+
+  <main class="faq-main">
+    <h1>Preguntas frecuentes</h1>
+
+    <section id="general">
+      <h2>General</h2>
+      <!-- details + summary: "clic para expandir" sin JavaScript -->
+      <details>
+        <summary>¿Qué es Pulso Training?</summary>
+        <p>Es la aplicación web de CETEMIN Training que reúne el semáforo de cursos, la agenda automática de plazos y el catálogo comercial para asesores.</p>
+      </details>
+      <details>
+        <summary>¿Quién la usa?</summary>
+        <p>La Jefatura de CETEMIN Training usa el semáforo y la agenda. Los asesores comerciales usan el catálogo.</p>
+      </details>
+      <details>
+        <summary>¿Cuándo se decide si un curso se dicta o se reprograma?</summary>
+        <p>Diez días antes del inicio. El semáforo muestra cuántos días faltan para esa fecha de decisión.</p>
+      </details>
+    </section>
+
+    <section id="catalogo">
+      <h2>Catálogo y precios</h2>
+      <details>
+        <summary>¿De dónde salen los precios del catálogo?</summary>
+        <p>De la propuesta económica aprobada de cada curso. El catálogo solo muestra el precio, la preventa y la información comercial.</p>
+      </details>
+      <details>
+        <summary>¿Los asesores ven los costos de los cursos?</summary>
+        <p>No. Los costos y el punto de equilibrio solo los ve la Jefatura en el semáforo.</p>
+      </details>
+    </section>
+
+    <section id="soporte">
+      <h2>Soporte</h2>
+      <details>
+        <summary>¿Cómo reporto un dato desactualizado?</summary>
+        <p>Desde el formulario de contacto de la página de inicio, eligiendo el motivo "Reportar un dato desactualizado".</p>
+      </details>
+      <details>
+        <summary>¿Cómo solicito acceso?</summary>
+        <p>Escribe al correo de contacto o usa el formulario de la página de inicio con el motivo "Solicitar acceso".</p>
+      </details>
+    </section>
+  </main>
+
+  <!-- ========== PIE DE PÁGINA (C02 P1.5 + reto de segunda fila) ========== -->
+  <footer class="pie">
+    <!-- Fila 1: contacto a la izquierda, redes a la derecha -->
+    <div class="pie-fila">
+      <p>Contacto: <a href="mailto:rodinson.pereyra@cetemin.edu.pe">rodinson.pereyra@cetemin.edu.pe</a></p>
+      <div class="redes">
+        <a href="https://www.facebook.com/cetemintraining" aria-label="Síguenos en Facebook">
+          <img src="img/facebook.svg" alt="" width="32" height="32">
+        </a>
+        <a href="https://www.instagram.com/cetemintraining/" aria-label="Síguenos en Instagram">
+          <img src="img/instagram.svg" alt="" width="32" height="32">
+        </a>
+        <a href="https://www.linkedin.com/company/cetemin-training/" aria-label="Síguenos en LinkedIn">
+          <img src="img/linkedin.svg" alt="" width="32" height="32">
+        </a>
+        <a href="https://wa.me/51938381902" aria-label="Escríbenos por WhatsApp">
+          <img src="img/whatsapp.svg" alt="" width="32" height="32">
+        </a>
+      </div>
+    </div>
+    <!-- Fila 2 (reto P1): enlaces legales y derechos -->
+    <div class="pie-fila pie-legal">
+      <!-- TODO: reemplaza "#" por las páginas oficiales de CETEMIN si existen -->
+      <div class="pie-enlaces">
+        <a href="#">Términos y Condiciones</a>
+        <a href="#">Política de Privacidad</a>
+      </div>
+      <p><small>© 2026 CETEMIN Training · Proyecto High Potential</small></p>
+    </div>
+  </footer>
+
+  <script src="js/tema.js"></script>
+</body>
+</html>

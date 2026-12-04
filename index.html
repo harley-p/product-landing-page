@@ -20,12 +20,14 @@
   <!-- ========== ENCABEZADO Y NAVEGACIÓN ========== -->
   <header>
     <nav aria-label="Navegación principal">
-      <!-- C02 P2.1: el logo es el PRIMER enlace del nav y crece con flex-grow -->
-      <a href="#hero" class="logo">Pulso <span>Training</span></a>
-      <a href="#hero">Inicio</a>
-      <a href="#caracteristicas">Módulos</a>
-      <a href="#portafolio">Portafolio</a>
-      <a href="#contacto">Contacto</a>
+      <!-- C03 P1.1: rutas relativas a las 3 páginas + icono para FAQ -->
+      <a href="index.html" class="logo">Pulso <span>Training</span></a>
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="precios.html">Catálogo</a>
+      <a href="index.html#contacto">Contacto</a>
+      <a href="faq.html" id="icono-faq" aria-label="Preguntas frecuentes">
+        <img src="img/faq.svg" alt="" width="24" height="24">
+      </a>
     </nav>
     <button type="button" id="boton-tema" aria-pressed="false">Modo oscuro</button>
   </header>
@@ -126,6 +128,7 @@
         <h3>¿Los asesores ven los costos de los cursos?</h3>
         <p>No. El catálogo solo publica datos comerciales: precio, preventa, fechas, horario y argumentos de venta.</p>
       </article>
+      <p class="ver-mas"><a href="faq.html">Ver todas las preguntas frecuentes →</a></p>
     </section>
 
     <!-- ========== FORMULARIO ACCESIBLE (C01 P4 + C02 P1.6) ========== -->
