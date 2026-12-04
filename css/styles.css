@@ -648,3 +648,28 @@ nav a[aria-current="page"] {
   }
   .clientes { break-inside: avoid; padding: var(--space-md) 0; }
 }
+
+/* =========================================================
+   PROYECTO M1 · HU-04 · SALTAR AL CONTENIDO
+   ========================================================= */
+/* Fuera de pantalla hasta que recibe el foco (no se usa display:none,
+   porque así el enlace dejaría de ser enfocable con Tab) */
+.saltar {
+  position: absolute;        /* sale del flujo: tampoco cuenta como celda del Grid de faq.html */
+  top: -100px;
+  left: var(--space-md);
+  z-index: 100;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-primary);
+  color: var(--color-bg);
+  font-weight: 700;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+.saltar:focus {
+  top: var(--space-sm);      /* aparece arriba a la izquierda al presionar Tab */
+}
+
+/* main recibe el foco con tabindex="-1" solo para que el lector de pantalla empiece ahí;
+   no es un control interactivo, por eso no necesita contorno */
+main:focus { outline: none; }

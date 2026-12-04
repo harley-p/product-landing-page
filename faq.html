@@ -11,6 +11,9 @@
 <!-- C03 P2: el body es el contenedor Grid con áreas nombradas -->
 <body class="faq-layout">
 
+  <!-- HU-04: primer elemento enfocable; lleva al contenido sin recorrer el menú -->
+  <a href="#contenido" class="saltar">Saltar al contenido principal</a>
+
   <!-- ========== ENCABEZADO Y NAVEGACIÓN ========== -->
   <header>
     <nav aria-label="Navegación principal">
@@ -36,7 +39,7 @@
     </ul>
   </nav>
 
-  <main class="faq-main">
+  <main id="contenido" class="faq-main" tabindex="-1">
     <h1>Preguntas frecuentes</h1>
 
     <section id="general">

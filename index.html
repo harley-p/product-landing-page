@@ -17,6 +17,9 @@
 </head>
 <body>
 
+  <!-- HU-04: primer elemento enfocable; lleva al contenido sin recorrer el menú -->
+  <a href="#contenido" class="saltar">Saltar al contenido principal</a>
+
   <!-- ========== ENCABEZADO Y NAVEGACIÓN ========== -->
   <header>
     <nav aria-label="Navegación principal">
@@ -32,7 +35,7 @@
     <button type="button" id="boton-tema" aria-pressed="false">Modo oscuro</button>
   </header>
 
-  <main>
+  <main id="contenido" tabindex="-1">
 
     <!-- ========== HERO ========== -->
     <section id="hero">
