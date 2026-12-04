@@ -11,30 +11,62 @@
   box-sizing: border-box;   /* el ancho declarado YA incluye padding y border */
 }
 
-/* ===== C01 Logro 1 · Variables de color ===== */
+/* =========================================================
+   C04 P1.1 · TOKENS DE DISEÑO (la paleta y el ADN visual del producto)
+   Se definen una sola vez en :root y se usan con var(--token).
+   ========================================================= */
 :root {
-  --bg-color: #ffffff;
-  --bg-soft: #f3f5f9;
-  --text-color: #1b2333;
-  --color-primary: #13294b;   /* azul marino */
-  --color-accent: #f5b301;    /* amarillo */
-  --color-border: #d9dee8;
+  /* Colores de marca CETEMIN */
+  --color-primary: #13294b;        /* azul marino: títulos, logo, bordes sólidos */
+  --color-accent: #f5b301;         /* amarillo: botones, badges, foco, bordes destacados */
+  /* Reto P1: prueba cambiar el acento, por ejemplo a verde #2fbf71, y todo el sitio cambia a la vez */
+  --color-accent-soft: rgba(245, 179, 1, 0.08);  /* fondo suave de la tarjeta destacada */
+  --color-on-accent: #13294b;      /* texto encima del amarillo */
+  --color-link-hover: #8a6100;     /* amarillo oscuro: legible sobre fondo blanco */
+  --color-text: #1b2333;           /* texto base */
+  --color-bg: #ffffff;             /* fondo de la página */
+  --color-bg-soft: #f3f5f9;        /* footer, tarjetas, faq-nav, sectores */
+  --color-border: #d9dee8;         /* tarjetas, inputs, details */
+
+  /* Tipografía */
+  --font-text: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-size: 16px;
+  --font-size-title: 28px;         /* h1 de páginas internas y precios */
+  --font-size-hero: 2.4rem;        /* título principal del inicio */
+
+  /* Espacios */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 32px;
+
+  /* Estética */
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
+/* Modo oscuro: solo cambian los VALORES de los tokens, las reglas son las mismas */
 body.oscuro {
-  --bg-color: #0f1726;
-  --bg-soft: #18233a;
-  --text-color: #e8ecf3;
   --color-primary: #f5b301;
+  --color-link-hover: #f5b301;
+  --color-text: #e8ecf3;
+  --color-bg: #0f1726;
+  --color-bg-soft: #18233a;
   --color-border: #2c3a55;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
 /* ===== Base ===== */
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-text);
+  font-size: var(--font-size);
   line-height: 1.5;
-  background: var(--bg-color);
-  color: var(--text-color);
+  background: var(--color-bg);
+  color: var(--color-text);
   transition: background 0.3s, color 0.3s;
 }
 
@@ -43,7 +75,8 @@ main {
 }
 
 h1, h2, h3 { color: var(--color-primary); line-height: 1.2; }
-h2 { margin-bottom: 8px; }
+h1 { font-size: var(--font-size-title); }   /* C04 P1.4: tamaño consistente de títulos */
+h2 { margin-bottom: var(--space-sm); }
 img { max-width: 100%; height: auto; display: block; }
 
 /* Ancho máximo común para el contenido de cada sección */
@@ -67,9 +100,9 @@ textarea:focus-visible {
   display: inline-block;
   padding: 12px 20px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--color-accent);
-  color: #13294b;
+  color: var(--color-on-accent);
   font: inherit;
   font-weight: 700;
   text-decoration: none;
@@ -78,7 +111,7 @@ textarea:focus-visible {
 }
 .boton:hover, button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-md);
 }
 
 /* =========================================================
@@ -89,8 +122,8 @@ textarea:focus-visible {
 header {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 0 16px;
+  gap: var(--space-md);
+  padding: 0 var(--space-md);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -99,20 +132,20 @@ header nav {
   display: flex;
   flex-grow: 1;              /* el nav ocupa todo el ancho que deja el botón */
   flex-wrap: wrap;           /* en móvil los enlaces bajan de línea en vez de desbordar */
-  gap: 16px;
+  gap: var(--space-md);
   justify-content: flex-start;   /* base móvil: enlaces juntos a la izquierda */
   align-items: center;
-  padding: 16px 0;
+  padding: var(--space-md) 0;
 }
 
 /* --- C02 P1.3 · Enlaces del nav --- */
 nav a {
   text-decoration: none;
-  color: var(--text-color);
+  color: var(--color-text);
   font-weight: 700;
   transition: color 0.2s;
 }
-nav a:hover { color: var(--color-accent); }
+nav a:hover { color: var(--color-link-hover); }   /* C04 P1.2 */
 
 /* --- C02 P2.1 · El logo absorbe el espacio sobrante --- */
 header nav .logo {
@@ -136,30 +169,30 @@ header nav .logo {
   display: flex;
   flex-direction: column;    /* base: apilado en móvil */
   align-items: center;
-  gap: 32px;
-  padding: 32px;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
   text-align: center;
 }
 .hero-texto {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-md);
 }
-#hero h1 { font-size: 2.2rem; }
+#hero h1 { font-size: var(--font-size-hero); }
 #hero img {
   max-width: 100%;
   height: auto;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 /* --- C02 P1.5 · Footer (con el reto de la segunda fila) --- */
 .pie {
   display: flex;
   flex-direction: column;    /* reto: dos filas, una debajo de otra */
-  gap: 16px;
-  padding: 16px 32px;
-  background: var(--bg-soft);
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-bg-soft);
   border-top: 1px solid var(--color-border);
 }
 .pie-fila {
@@ -167,101 +200,103 @@ header nav .logo {
   flex-wrap: wrap;
   justify-content: space-between;   /* contacto a la izquierda, iconos a la derecha */
   align-items: center;
-  gap: 16px;
+  gap: var(--space-md);
 }
-.pie a { color: var(--text-color); transition: color 0.2s; }
-.pie a:hover { color: var(--color-accent); }
+.pie a { color: var(--color-text); transition: color 0.2s; }
+.pie a:hover { color: var(--color-link-hover); }
 .redes { display: flex; gap: 12px; }
 .redes a {
   display: inline-flex;      /* el <a> sigue en línea, pero centra su icono con Flexbox */
   align-items: center;
 }
 .pie-legal { font-size: 0.9rem; }
-.pie-enlaces { display: flex; gap: 16px; }
+.pie-enlaces { display: flex; gap: var(--space-md); }
 
 /* --- C02 P1.6 · Formulario de contacto --- */
 #contacto {
   display: flex;
   flex-direction: column;
   align-items: center;       /* centra el formulario en la página */
-  padding: 32px;
+  padding: var(--space-lg);
 }
 #contacto form {
   display: flex;
   flex-direction: column;
-  gap: 8px;                  /* espacio uniforme sin margin-bottom en cada campo */
+  gap: var(--space-sm);                  /* espacio uniforme sin margin-bottom en cada campo */
   width: 100%;
   max-width: 400px;          /* legibilidad en pantallas anchas */
 }
-#contacto label { font-weight: 600; margin-top: 8px; }
+#contacto label { font-weight: 600; margin-top: var(--space-sm); }
 #contacto input,
 #contacto select,
 #contacto textarea {
-  padding: 8px;
+  padding: var(--space-sm);
   border: 1px solid var(--color-border);
-  border-radius: 4px;
+  border-radius: var(--radius);
   font: inherit;             /* hereda la tipografía del body */
-  color: var(--text-color);
-  background: var(--bg-color);
+  color: var(--color-text);
+  background: var(--color-bg);
 }
-#contacto button { margin-top: 16px; padding: 12px; }
+#contacto button { margin-top: var(--space-md); padding: 12px; }
 
 /* --- Preguntas frecuentes (C01) --- */
-#preguntas { padding: 32px; }
+#preguntas { padding: var(--space-lg); }
 #preguntas article {
-  background: var(--bg-soft);
+  background: var(--color-bg-soft);
   border-left: 4px solid var(--color-accent);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 12px 16px;
-  margin-top: 16px;
+  margin-top: var(--space-md);
 }
 
 /* =========================================================
    PARTE 2 · Flexbox avanzado: tarjetas de Características
    ========================================================= */
-#caracteristicas { padding: 32px; }
+#caracteristicas { padding: var(--space-lg); }
 
 .cards {
   display: flex;
   flex-wrap: wrap;           /* las tarjetas bajan de línea si no caben */
-  gap: 16px;
-  margin-top: 16px;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
 }
 .card {
   flex-basis: 280px;         /* tamaño base de cada tarjeta */
   flex-grow: 1;              /* crecen para llenar el espacio sobrante */
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px;
+  gap: var(--space-sm);
+  padding: var(--space-md);
   border: 1px solid var(--color-border);
   border-top: 4px solid var(--color-accent);
-  border-radius: 8px;
-  background: var(--bg-soft);
+  border-radius: var(--radius);
+  background: var(--color-bg-soft);
+  box-shadow: var(--shadow-sm);   /* C04 P1.4: profundidad */
   transition: transform 0.2s, box-shadow 0.2s;
 }
 /* Reto P2: efecto sutil al pasar el mouse */
-.card:hover {
+.card:hover,
+.plan:hover {                /* C04 P1.4: las tarjetas "flotan" al pasar el mouse */
+  box-shadow: var(--shadow-md);
   transform: translateY(-4px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
 }
 
 /* =========================================================
    PARTE 3 · Galería + mobile-first
    ========================================================= */
-#portafolio { padding: 32px; }
+#portafolio { padding: var(--space-lg); }
 
 .galeria {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
 }
 /* Reto P3: cada figure mantiene imagen + texto juntos con Flexbox interno */
 .galeria figure {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-xs);
   width: 100%;               /* base móvil: 1 por fila */
   flex-grow: 1;
 }
@@ -269,7 +304,7 @@ header nav .logo {
   width: 100%;
   aspect-ratio: 3 / 2;       /* todas las fotos con la misma proporción */
   object-fit: cover;         /* recorta sin deformar */
-  border-radius: 4px;
+  border-radius: var(--radius);
   transition: transform 0.3s;
 }
 /* Logro 2: la imagen crece un poco al pasar el mouse */
@@ -280,23 +315,23 @@ header nav .logo {
 }
 
 /* --- Logro 1 · Testimonios (base móvil: en columna) --- */
-#testimonios { padding: 32px; }
+#testimonios { padding: var(--space-lg); }
 .nota { font-size: 0.85rem; font-style: italic; opacity: 0.8; }
 .testimonios {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 16px;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
 }
 .testimonio {
   flex-basis: 260px;
   flex-grow: 1;
-  padding: 16px;
+  padding: var(--space-md);
   border-left: 4px solid var(--color-primary);
-  border-radius: 8px;
-  background: var(--bg-soft);
+  border-radius: var(--radius);
+  background: var(--color-bg-soft);
 }
-.testimonio .autor { margin-top: 8px; font-weight: 600; }
+.testimonio .autor { margin-top: var(--space-sm); font-weight: 600; }
 
 /* =========================================================
    PARTE 3.2 · Media queries mobile-first (crecen con min-width)
@@ -346,7 +381,7 @@ nav a[aria-current="page"] {
   text-decoration-thickness: 3px;
   text-underline-offset: 6px;
 }
-.ver-mas { margin-top: 16px; font-weight: 600; }
+.ver-mas { margin-top: var(--space-md); font-weight: 600; }
 .ver-mas a { color: var(--color-primary); }
 
 /* =========================================================
@@ -358,13 +393,13 @@ nav a[aria-current="page"] {
   max-width: 800px;
   margin: 0 auto;
 }
-#content-precios h1 { font-size: 2rem; margin-bottom: 8px; }
+#content-precios h1 { margin-bottom: var(--space-sm); }
 
 /* P1.3 · Base móvil: solo display:grid → 1 columna por defecto */
 .planes {
   display: grid;
   gap: 24px;
-  padding: 32px;
+  padding: var(--space-lg);
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -381,64 +416,66 @@ nav a[aria-current="page"] {
   padding: 24px;
   text-align: center;
   border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--bg-soft);
+  border-radius: var(--radius);
+  background: var(--color-bg-soft);
+  box-shadow: var(--shadow-sm);   /* C04 P1.4 */
+  transition: box-shadow 0.2s, transform 0.2s;
 }
 .plan h2 { font-size: 1.15rem; }
 .plan .precio {
-  font-size: 32px;
+  font-size: var(--font-size-title);   /* antes 32px hardcoded */
   font-weight: 700;
   color: var(--color-primary);
 }
 .plan ul { list-style: none; }
 .plan li { padding: 2px 0; }
 .plan .btn {
-  color: var(--text-color);
+  color: var(--color-text);
   text-decoration: none;
   font-weight: 600;
-  border: 1px solid var(--text-color);
-  border-radius: 5px;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius);
   padding: 6px 12px;
   transition: background 0.2s, color 0.2s;
 }
-.plan .btn:hover { background: var(--color-accent); color: #13294b; border-color: var(--color-accent); }
+.plan .btn:hover { background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-accent); }
 
 /* Reto P1 · Tarjeta destacada con badge en la esquina superior derecha */
 .plan.destacado {
   border: 3px solid var(--color-accent);
-  background: rgba(245, 179, 1, 0.08);
+  background: var(--color-accent-soft);
 }
 .badge {
   position: absolute;        /* se ubica respecto a .plan (position: relative) */
   top: -12px;
   right: 12px;
   padding: 2px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--color-accent);
-  color: #13294b;
+  color: var(--color-on-accent);
   font-size: 0.8rem;
   font-weight: 700;
 }
 
 /* P1.5 · auto-fit + minmax: el grid decide cuántas columnas caben, sin media queries */
 .clientes {
-  padding: 32px;
+  padding: var(--space-lg);
   max-width: 1200px;
   margin: 0 auto;
 }
 .logos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 16px;
-  margin-top: 16px;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
 }
 .logo-cliente {
-  background: var(--bg-soft);
+  background: var(--color-bg-soft);
   border: 1px solid var(--color-border);
   padding: 24px;
   text-align: center;
   font-weight: 700;
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 
 /* =========================================================
@@ -454,21 +491,21 @@ nav a[aria-current="page"] {
     "main"
     "footer";
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: var(--space-md);
   min-height: 100vh;
 }
 .faq-layout > header { grid-area: header; }
 .faq-nav {
   grid-area: nav;
   align-self: start;         /* el sidebar no se estira a todo el alto */
-  padding: 16px;
-  margin: 0 16px;
-  background: var(--bg-soft);
-  border-radius: 8px;
+  padding: var(--space-md);
+  margin: 0 var(--space-md);
+  background: var(--color-bg-soft);
+  border-radius: var(--radius);
 }
 .faq-main {
   grid-area: main;
-  padding: 16px;
+  padding: var(--space-md);
 }
 .faq-layout > footer { grid-area: footer; }
 
@@ -478,15 +515,15 @@ nav a[aria-current="page"] {
 .faq-main section { margin-top: 24px; }
 .faq-main details {
   border-bottom: 1px solid var(--color-border);
-  padding: 16px 0;
+  padding: var(--space-md) 0;
 }
 .faq-main summary {
   font-weight: 600;
   cursor: pointer;
 }
-.faq-main details p { margin-top: 8px; }
+.faq-main details p { margin-top: var(--space-sm); }
 .faq-layout h1 {
-  padding: 16px;
+  padding: var(--space-md);
   text-align: center;
 }
 
