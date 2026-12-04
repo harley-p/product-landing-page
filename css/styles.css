@@ -27,6 +27,7 @@
   --color-bg: #ffffff;             /* fondo de la página */
   --color-bg-soft: #f3f5f9;        /* footer, tarjetas, faq-nav, sectores */
   --color-border: #d9dee8;         /* tarjetas, inputs, details */
+  --color-error: #c62828;          /* campos inválidos del formulario */
 
   /* Tipografía */
   --font-text: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -56,6 +57,7 @@ body.oscuro {
   --color-bg: #0f1726;
   --color-bg-soft: #18233a;
   --color-border: #2c3a55;
+  --color-error: #ff6b6b;
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
@@ -570,4 +572,22 @@ nav a[aria-current="page"] {
 #icono-faq[aria-current="page"] {
   padding-bottom: 4px;
   border-bottom: 3px solid var(--color-accent);
+}
+
+/* =========================================================
+   C04 P3 · FORMULARIO VALIDADO
+   ========================================================= */
+/* Checkbox y su texto en la misma línea */
+.campo-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-weight: 400;
+}
+.campo-check input { margin-top: var(--space-xs); }
+
+/* Borde rojo solo DESPUÉS de que el usuario interactúa con un campo inválido.
+   :user-invalid es CSS moderno (Chrome 119+, Firefox 88+, Safari 16.5+): va más allá del lab */
+#contacto :user-invalid {
+  border-color: var(--color-error);
 }
