@@ -15,7 +15,7 @@ Proyecto High Potential 2026 · Code 201 (EnterTechSchool).
 | Página | Contenido |
 |---|---|
 | `index.html` | Inicio: hero, módulos, portafolio, preguntas y formulario validado |
-| `precios.html` | Catálogo de cursos con precio, preventa y botón de WhatsApp |
+| `precios.html` | Catálogo de cursos con precio, preventa, botón de WhatsApp y descarga en PDF |
 | `faq.html` | Preguntas frecuentes con sidebar de categorías |
 
 ## Avance por laboratorio
@@ -24,6 +24,7 @@ Proyecto High Potential 2026 · Code 201 (EnterTechSchool).
 - **Lab 02:** Flexbox y diseño responsivo mobile-first con 3 breakpoints (móvil, tablet ≥640px, escritorio ≥1024px).
 - **Lab 03:** CSS Grid: catálogo 1 → 2 → 4 columnas, `auto-fit` + `minmax` y `grid-template-areas` en la FAQ.
 - **Lab 04:** tokens de diseño con CSS Variables, formulario con validación nativa y flujo Git con rama `feature/form-validado` y Pull Request.
+- **Proyecto M1:** dos historias de usuario nuevas (HU-03 y HU-04), cada una en su propia rama y Pull Request.
 
 ## Tokens de diseño (CSS Variables)
 
@@ -65,6 +66,9 @@ Definidos una sola vez en `:root` (`css/styles.css`) y aplicados con `var(--toke
 
 ## Historias de usuario adicionales
 
+**HU-01 y HU-02** se implementaron en el Lab 04 (rama `feature/form-validado`). **HU-03 y HU-04** son los retos del Proyecto M1.
+
+
 **HU-01 · Curso relacionado**
 Como asesor que reporta un dato desactualizado, quiero indicar a qué curso del catálogo se refiere, para que la Jefatura lo corrija sin tener que preguntarme.
 - Dado que abro el formulario, cuando despliego "Curso relacionado", entonces veo los 4 cursos del catálogo y la opción "Ninguno en particular".
@@ -74,6 +78,28 @@ Como asesor que reporta un dato desactualizado, quiero indicar a qué curso del 
 Como usuario que solicita acceso, quiero indicar qué día prefiero que me contacten, para coordinar según mi agenda.
 - Dado que hago clic en "Fecha preferida de contacto", entonces el navegador muestra un calendario.
 - El campo es opcional y solo acepta fechas válidas.
+
+**HU-03 · Catálogo listo para PDF** · rama `feature/hu-03-catalogo-pdf`
+Como asesor comercial, quiero guardar el catálogo como PDF con un clic, para adjuntarlo en los correos que envío a empresas clientes.
+- En `precios.html` hay un botón "Guardar catálogo en PDF" que abre el diálogo de impresión del navegador.
+- El PDF oculta el menú, el footer y los botones de WhatsApp; muestra la marca CETEMIN Training y el contacto en texto (en papel los enlaces no se pueden tocar).
+- Las tarjetas salen de 2 en 2, en tinta negra sobre blanco aunque el usuario esté en modo oscuro, y ninguna se corta entre dos páginas.
+- Accesibilidad: es un `<button>` real, se activa con Tab + Enter y tiene foco visible.
+
+**HU-04 · Saltar al contenido** · rama `feature/hu-04-saltar-contenido`
+Como usuario que navega con teclado o lector de pantalla, quiero un enlace para saltar al contenido principal, para no recorrer todo el menú en cada página.
+- En las 3 páginas, el primer Tab muestra el enlace "Saltar al contenido principal" arriba a la izquierda.
+- Al presionar Enter, el foco pasa al `<main id="contenido">` de la página.
+- El enlace está fuera de pantalla hasta recibir el foco (no usa `display: none`, que lo haría inaccesible) y no altera el layout Grid de `faq.html`.
+
+## Decisiones técnicas clave
+
+1. **Tokens de diseño en `:root`.** Los colores, espacios, radios y sombras viven en un solo lugar. El modo oscuro y la versión para PDF solo cambian los valores de los tokens; las reglas son las mismas.
+2. **Accesibilidad antes que copiar el diseño.** El amarillo de marca no se usa para texto sobre blanco porque casi no se lee; para los enlaces se creó `--color-link-hover`, un amarillo oscuro legible.
+3. **Grid 2D, Flex 1D.** Grid ordena las tarjetas del catálogo (1 → 2 → 4 columnas) y el layout de la FAQ con `grid-template-areas`; Flex resuelve el menú, el footer y el interior de cada tarjeta.
+4. **Media queries vs. `auto-fit`.** Los cursos del catálogo son una cantidad que se controla con media queries; los sectores pueden crecer, así que usan `repeat(auto-fit, minmax(150px, 1fr))`.
+5. **Validación nativa primero.** El formulario se valida con HTML (`required`, `pattern`, `minlength`) sin JavaScript; el celular usa `9[0-9]{8}` porque en Perú los celulares tienen 9 dígitos y empiezan con 9.
+6. **Una rama y un Pull Request por funcionalidad.** `main` siempre queda estable y es lo que publica GitHub Pages.
 
 ## Flujo Git del Lab 04
 
@@ -88,7 +114,8 @@ Como usuario que solicita acceso, quiero indicar qué día prefiero que me conta
 - CSS Variables (tokens de diseño, modo claro y oscuro)
 - Flexbox y CSS Grid, mobile-first
 - Validación nativa de formularios
-- JavaScript básico para el botón de tema
+- `@media print` para el catálogo en PDF
+- JavaScript básico para el botón de tema y el botón de PDF (adelanto del Módulo 2)
 
 ## Créditos
 
