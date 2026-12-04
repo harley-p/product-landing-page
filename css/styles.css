@@ -591,3 +591,60 @@ nav a[aria-current="page"] {
 #contacto :user-invalid {
   border-color: var(--color-error);
 }
+
+/* =========================================================
+   PROYECTO M1 · HU-03 · CATÁLOGO LISTO PARA PDF
+   ========================================================= */
+.boton-pdf { margin-top: var(--space-md); }
+
+/* Solo existe en el PDF: en pantalla se oculta */
+.solo-impresion { display: none; }
+
+/* @media print: estas reglas se aplican SOLO al imprimir o guardar como PDF */
+@media print {
+  /* Tinta negra sobre papel blanco, aunque el usuario esté en modo oscuro */
+  body,
+  body.oscuro {
+    --color-text: #000000;
+    --color-bg: #ffffff;
+    --color-bg-soft: #ffffff;
+    --color-primary: #13294b;
+    --color-border: #999999;
+    --shadow-sm: none;
+    --shadow-md: none;
+  }
+
+  /* Se oculta todo lo que no sirve en papel */
+  header,
+  .pie,
+  .boton-pdf,
+  .plan .btn {
+    display: none;
+  }
+
+  .solo-impresion {
+    display: block;
+    margin-top: var(--space-sm);
+    font-weight: 700;
+  }
+  .marca-pdf {
+    margin: 0 0 var(--space-xs);
+    color: var(--color-primary);
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+  /* El texto interno para asesores no va en el PDF que recibe el cliente */
+  .solo-pantalla { display: none; }
+
+  /* 2 tarjetas por fila y ninguna cortada entre dos páginas */
+  .planes {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+    padding: var(--space-md) 0;
+  }
+  .plan {
+    min-height: 0;
+    break-inside: avoid;
+  }
+  .clientes { break-inside: avoid; padding: var(--space-md) 0; }
+}

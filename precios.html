@@ -28,9 +28,15 @@
   <main>
     <!-- C03 P1.2: encabezado de la página -->
     <div id="content-precios">
+      <!-- HU-03: marca visible solo en el PDF (el header se oculta al imprimir) -->
+      <p class="solo-impresion marca-pdf">CETEMIN Training</p>
       <h1>Catálogo de cursos</h1>
-      <p>Así verán los asesores la oferta vigente: precio, preventa y lo esencial de cada curso, listo para enviar por WhatsApp.</p>
+      <p class="solo-pantalla">Así verán los asesores la oferta vigente: precio, preventa y lo esencial de cada curso, listo para enviar por WhatsApp.</p>
       <p class="nota">Precios en soles. La preventa es el precio por inscripción anticipada.</p>
+      <!-- HU-03: botón para guardar el catálogo como PDF -->
+      <button type="button" id="boton-pdf" class="boton-pdf">Guardar catálogo en PDF</button>
+      <!-- HU-03: en papel los enlaces no se pueden tocar, así que el PDF muestra el contacto en texto -->
+      <p class="solo-impresion">Informes e inscripciones: rodinson.pereyra@cetemin.edu.pe · WhatsApp 938 381 902</p>
     </div>
 
     <!-- C03 P1.3-1.4: 4 tarjetas en Grid (1 → 2 → 4 columnas) -->
@@ -125,5 +131,6 @@
   </footer>
 
   <script src="js/tema.js"></script>
+  <script src="js/imprimir.js"></script>
 </body>
 </html>
