@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!--
-    PARTE 0 — Mi producto
+    PARTE 0 (C01) — Mi producto
     Producto/servicio: Pulso Training, app web de CETEMIN Training que reúne el semáforo
                        de cursos, la agenda automática de plazos y el catálogo comercial.
     Público objetivo:  Jefatura de CETEMIN Training y asesores comerciales.
@@ -12,7 +12,6 @@
   -->
   <title>Pulso Training · CETEMIN Training</title>
   <meta name="description" content="Aplicación web de CETEMIN Training: semáforo de cursos, agenda de plazos y catálogo comercial para asesores.">
-  <!-- Reto Parte 1: favicon solo con HTML -->
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -20,14 +19,14 @@
 
   <!-- ========== ENCABEZADO Y NAVEGACIÓN ========== -->
   <header>
-    <a href="#hero" class="logo">Pulso <span>Training</span></a>
     <nav aria-label="Navegación principal">
+      <!-- C02 P2.1: el logo es el PRIMER enlace del nav y crece con flex-grow -->
+      <a href="#hero" class="logo">Pulso <span>Training</span></a>
       <a href="#hero">Inicio</a>
-      <a href="#modulos">Módulos</a>
-      <a href="#preguntas">Preguntas</a>
+      <a href="#caracteristicas">Módulos</a>
+      <a href="#portafolio">Portafolio</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <!-- Logro 1: botón de modo oscuro (aria-pressed indica si está activo) -->
     <button type="button" id="boton-tema" aria-pressed="false">Modo oscuro</button>
   </header>
 
@@ -35,33 +34,84 @@
 
     <!-- ========== HERO ========== -->
     <section id="hero">
-      <h1>Pulso Training</h1>
-      <p>Registra cada curso una sola vez y recibe alertas de riesgo, plazos automáticos y la información lista para vender.</p>
-      <a href="#contacto" class="boton">Solicitar acceso</a>
-      <!-- Parte 3.1: alt describe lo que la imagen COMUNICA -->
+      <!-- C02 P1.4: agrupamos los textos en un div para que, en escritorio,
+           el hero tenga solo 2 hijos flex: [textos] [imagen] -->
+      <div class="hero-texto">
+        <h1>Pulso Training</h1>
+        <p>Registra cada curso una sola vez y recibe alertas de riesgo, plazos automáticos y la información lista para vender.</p>
+        <a href="#contacto" class="boton">Solicitar acceso</a>
+      </div>
       <img src="img/hero.jpg" alt="Dos trabajadores con chaleco de seguridad revisan información en una tablet junto a un cargador frontal" width="740" height="410">
     </section>
 
-    <!-- ========== CARACTERÍSTICAS ========== -->
-    <section id="modulos">
+    <!-- ========== CARACTERÍSTICAS: TARJETAS (C02 P2.2) ========== -->
+    <section id="caracteristicas">
       <h2>Características</h2>
-      <ul>
-        <li>
+      <div class="cards">
+        <article class="card">
+          <img src="img/icono-1.svg" alt="" width="48" height="48">
           <h3>Semáforo de cursos</h3>
           <p>Compara los inscritos pagados con el punto de equilibrio y avisa qué cursos están en riesgo antes de decidir si se dictan.</p>
-        </li>
-        <li>
+        </article>
+        <article class="card">
+          <img src="img/icono-2.svg" alt="" width="48" height="48">
           <h3>Agenda automática de plazos</h3>
           <p>Calcula los hitos de cada curso (brief, checklist, certificados, informe de cierre) y muestra lo vencido, lo de esta semana y lo próximo.</p>
-        </li>
-        <li>
+        </article>
+        <article class="card">
+          <img src="img/icono-3.svg" alt="" width="48" height="48">
           <h3>Catálogo comercial</h3>
           <p>Los asesores encuentran precio, preventa, fechas y argumentos de venta en un solo lugar, y envían el mensaje por WhatsApp ya armado.</p>
-        </li>
-      </ul>
+        </article>
+      </div>
     </section>
 
-    <!-- ========== RETO PARTE 2: PREGUNTAS FRECUENTES ========== -->
+    <!-- ========== GALERÍA: PORTAFOLIO (C02 P3.1 + reto figure/figcaption) ========== -->
+    <section id="portafolio">
+      <h2>Nuestro portafolio</h2>
+      <p>Las líneas de formación que el catálogo pondrá en manos de los asesores.</p>
+      <div class="galeria">
+        <figure>
+          <img src="img/g1.jpg" alt="Excavadora carga material en un camión minero en una zona de obra" width="600" height="400">
+          <figcaption>Maquinaria pesada</figcaption>
+        </figure>
+        <figure>
+          <img src="img/g2.jpg" alt="Trabajador con chaleco reflectivo sostiene su casco de seguridad" width="600" height="400">
+          <figcaption>Seguridad y salud en el trabajo</figcaption>
+        </figure>
+        <figure>
+          <img src="img/g3.jpg" alt="Equipo de mineros con casco y lámpara revisa un plano dentro de una labor subterránea" width="600" height="400">
+          <figcaption>Operación minera</figcaption>
+        </figure>
+        <figure>
+          <img src="img/g4.jpg" alt="Dos niños siembran plantones en un campo de cultivo" width="600" height="400">
+          <figcaption>Medio ambiente</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========== LOGRO 1: TESTIMONIOS ========== -->
+    <section id="testimonios">
+      <h2>Lo que buscamos escuchar</h2>
+      <!-- Son ejemplos ilustrativos: se reemplazarán con opiniones reales del piloto (18–20 ene 2027) -->
+      <p class="nota">Ejemplos ilustrativos. Se reemplazarán con opiniones reales del piloto con asesores.</p>
+      <div class="testimonios">
+        <blockquote class="testimonio">
+          <p>"Antes de la reunión de decisión ya sé qué cursos están en rojo y cuántos inscritos faltan."</p>
+          <p class="autor">— Jefatura de la unidad</p>
+        </blockquote>
+        <blockquote class="testimonio">
+          <p>"Ya no tengo que buscar la propuesta en Excel: el precio y el horario están en el catálogo."</p>
+          <p class="autor">— Asesor comercial</p>
+        </blockquote>
+        <blockquote class="testimonio">
+          <p>"La agenda me avisa del informe de cierre antes de que venza."</p>
+          <p class="autor">— Coordinación de cursos</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ========== PREGUNTAS FRECUENTES (C01) ========== -->
     <section id="preguntas">
       <h2>Preguntas frecuentes</h2>
       <article>
@@ -78,7 +128,7 @@
       </article>
     </section>
 
-    <!-- ========== PARTE 4: FORMULARIO ACCESIBLE ========== -->
+    <!-- ========== FORMULARIO ACCESIBLE (C01 P4 + C02 P1.6) ========== -->
     <section id="contacto">
       <h2>Solicita acceso o reporta un dato</h2>
       <form>
@@ -88,7 +138,6 @@
         <label for="email">Correo electrónico</label>
         <input type="email" id="email" name="email" autocomplete="email">
 
-        <!-- Reto Parte 4: select con su label -->
         <label for="motivo">Motivo del contacto</label>
         <select id="motivo" name="motivo">
           <option value="acceso">Solicitar acceso</option>
@@ -105,29 +154,37 @@
 
   </main>
 
-  <!-- ========== PIE DE PÁGINA ========== -->
-  <footer>
-    <p>Contacto: <a href="mailto:rodinson.pereyra@cetemin.edu.pe">rodinson.pereyra@cetemin.edu.pe</a></p>
-    <!-- Parte 3.2: aria-label en el enlace, alt="" en el icono decorativo -->
-    <div class="redes">
-      <a href="https://www.facebook.com/cetemintraining" aria-label="Síguenos en Facebook">
-        <img src="img/facebook.svg" alt="" width="32" height="32">
-      </a>
-      <a href="https://www.instagram.com/cetemintraining/" aria-label="Síguenos en Instagram">
-        <img src="img/instagram.svg" alt="" width="32" height="32">
-      </a>
-      <a href="https://www.linkedin.com/company/cetemin-training/" aria-label="Síguenos en LinkedIn">
-        <img src="img/linkedin.svg" alt="" width="32" height="32">
-      </a>
-      <!-- Reto Parte 3: 4.º icono (wa.me usa el número sin "+" ni espacios) -->
-      <a href="https://wa.me/51938381902" aria-label="Escríbenos por WhatsApp">
-        <img src="img/whatsapp.svg" alt="" width="32" height="32">
-      </a>
+  <!-- ========== PIE DE PÁGINA (C02 P1.5 + reto de segunda fila) ========== -->
+  <footer class="pie">
+    <!-- Fila 1: contacto a la izquierda, redes a la derecha -->
+    <div class="pie-fila">
+      <p>Contacto: <a href="mailto:rodinson.pereyra@cetemin.edu.pe">rodinson.pereyra@cetemin.edu.pe</a></p>
+      <div class="redes">
+        <a href="https://www.facebook.com/cetemintraining" aria-label="Síguenos en Facebook">
+          <img src="img/facebook.svg" alt="" width="32" height="32">
+        </a>
+        <a href="https://www.instagram.com/cetemintraining/" aria-label="Síguenos en Instagram">
+          <img src="img/instagram.svg" alt="" width="32" height="32">
+        </a>
+        <a href="https://www.linkedin.com/company/cetemin-training/" aria-label="Síguenos en LinkedIn">
+          <img src="img/linkedin.svg" alt="" width="32" height="32">
+        </a>
+        <a href="https://wa.me/51938381902" aria-label="Escríbenos por WhatsApp">
+          <img src="img/whatsapp.svg" alt="" width="32" height="32">
+        </a>
+      </div>
     </div>
-    <p><small>© 2026 CETEMIN Training · Proyecto High Potential</small></p>
+    <!-- Fila 2 (reto P1): enlaces legales y derechos -->
+    <div class="pie-fila pie-legal">
+      <!-- TODO: reemplaza "#" por las páginas oficiales de CETEMIN si existen -->
+      <div class="pie-enlaces">
+        <a href="#">Términos y Condiciones</a>
+        <a href="#">Política de Privacidad</a>
+      </div>
+      <p><small>© 2026 CETEMIN Training · Proyecto High Potential</small></p>
+    </div>
   </footer>
 
-  <!-- Logro 1: script del modo oscuro, al final del body -->
   <script src="js/tema.js"></script>
 </body>
 </html>

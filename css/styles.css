@@ -1,4 +1,17 @@
-/* ===== Logro 1: variables de color (claro por defecto) ===== */
+/* =========================================================
+   Pulso Training · styles.css
+   C01: variables + modo oscuro + foco visible
+   C02: normalización + Flexbox + mobile-first (3 breakpoints)
+   ========================================================= */
+
+/* ===== C02 P1.1 · Normalización ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;   /* el ancho declarado YA incluye padding y border */
+}
+
+/* ===== C01 Logro 1 · Variables de color ===== */
 :root {
   --bg-color: #ffffff;
   --bg-soft: #f3f5f9;
@@ -8,7 +21,6 @@
   --color-border: #d9dee8;
 }
 
-/* Modo oscuro: solo cambian los valores de las variables */
 body.oscuro {
   --bg-color: #0f1726;
   --bg-soft: #18233a;
@@ -18,39 +30,29 @@ body.oscuro {
 }
 
 /* ===== Base ===== */
-* { box-sizing: border-box; }
-
 body {
-  margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  line-height: 1.6;
+  line-height: 1.5;
   background: var(--bg-color);
   color: var(--text-color);
   transition: background 0.3s, color 0.3s;
 }
 
-header, main, footer { padding: 1rem 1.5rem; }
-section { max-width: 900px; margin: 0 auto; padding: 2rem 0; }
+main {
+  overflow-x: hidden;   /* clase C02: evita el scroll horizontal */
+}
+
 h1, h2, h3 { color: var(--color-primary); line-height: 1.2; }
-img { max-width: 100%; height: auto; }
+h2 { margin-bottom: 8px; }
+img { max-width: 100%; height: auto; display: block; }
 
-/* ===== Encabezado ===== */
-header {
-  border-bottom: 1px solid var(--color-border);
-}
-.logo {
-  font-weight: 800;
-  font-size: 1.3rem;
-  color: var(--color-primary);
-  text-decoration: none;
-}
-.logo span { color: var(--color-accent); }
-nav a {
-  margin-right: 1rem;
-  color: var(--text-color);
+/* Ancho máximo común para el contenido de cada sección */
+main section {
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
-/* ===== Foco visible (checkpoint de navegación por teclado) ===== */
+/* ===== Foco visible (C01: navegación por teclado) ===== */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -60,13 +62,10 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* ===== Logro 2: microinteracciones ===== */
-a { transition: color 0.2s; }
-nav a:hover, footer a:hover { color: var(--color-accent); }
-
+/* ===== Botones (C01 Logro 2 + C02 Logro 2: microinteracciones) ===== */
 .boton, button {
   display: inline-block;
-  padding: 0.6rem 1.2rem;
+  padding: 12px 20px;
   border: none;
   border-radius: 8px;
   background: var(--color-accent);
@@ -82,30 +81,252 @@ nav a:hover, footer a:hover { color: var(--color-accent); }
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* ===== Secciones ===== */
-#modulos li, #preguntas article {
+/* =========================================================
+   PARTE 1 · Flexbox básico
+   ========================================================= */
+
+/* --- Header: [nav que crece] [botón de tema] --- */
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* --- C02 P1.2 · Nav con los 4 verbos de Flexbox --- */
+header nav {
+  display: flex;
+  flex-grow: 1;              /* el nav ocupa todo el ancho que deja el botón */
+  flex-wrap: wrap;           /* en móvil los enlaces bajan de línea en vez de desbordar */
+  gap: 16px;
+  justify-content: flex-start;   /* base móvil: enlaces juntos a la izquierda */
+  align-items: center;
+  padding: 16px 0;
+}
+
+/* --- C02 P1.3 · Enlaces del nav --- */
+nav a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 700;
+  transition: color 0.2s;
+}
+nav a:hover { color: var(--color-accent); }
+
+/* --- C02 P2.1 · El logo absorbe el espacio sobrante --- */
+header nav .logo {
+  flex-grow: 1;              /* empuja al resto del menú hacia la derecha */
+  flex-basis: 100%;          /* base móvil: el logo ocupa su propia fila */
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+.logo span { color: var(--color-accent); }
+
+/* Botón de tema compacto para que no le quite espacio al menú */
+#boton-tema {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* --- C02 P1.4 · Hero (base móvil: apilado) --- */
+#hero {
+  display: flex;
+  flex-direction: column;    /* base: apilado en móvil */
+  align-items: center;
+  gap: 32px;
+  padding: 32px;
+  text-align: center;
+}
+.hero-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+#hero h1 { font-size: 2.2rem; }
+#hero img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* --- C02 P1.5 · Footer (con el reto de la segunda fila) --- */
+.pie {
+  display: flex;
+  flex-direction: column;    /* reto: dos filas, una debajo de otra */
+  gap: 16px;
+  padding: 16px 32px;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--color-border);
+}
+.pie-fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;   /* contacto a la izquierda, iconos a la derecha */
+  align-items: center;
+  gap: 16px;
+}
+.pie a { color: var(--text-color); transition: color 0.2s; }
+.pie a:hover { color: var(--color-accent); }
+.redes { display: flex; gap: 12px; }
+.redes a {
+  display: inline-flex;      /* el <a> sigue en línea, pero centra su icono con Flexbox */
+  align-items: center;
+}
+.pie-legal { font-size: 0.9rem; }
+.pie-enlaces { display: flex; gap: 16px; }
+
+/* --- C02 P1.6 · Formulario de contacto --- */
+#contacto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;       /* centra el formulario en la página */
+  padding: 32px;
+}
+#contacto form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;                  /* espacio uniforme sin margin-bottom en cada campo */
+  width: 100%;
+  max-width: 400px;          /* legibilidad en pantallas anchas */
+}
+#contacto label { font-weight: 600; margin-top: 8px; }
+#contacto input,
+#contacto select,
+#contacto textarea {
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font: inherit;             /* hereda la tipografía del body */
+  color: var(--text-color);
+  background: var(--bg-color);
+}
+#contacto button { margin-top: 16px; padding: 12px; }
+
+/* --- Preguntas frecuentes (C01) --- */
+#preguntas { padding: 32px; }
+#preguntas article {
   background: var(--bg-soft);
   border-left: 4px solid var(--color-accent);
   border-radius: 8px;
-  padding: 0.5rem 1rem;
-  margin-bottom: 1rem;
+  padding: 12px 16px;
+  margin-top: 16px;
 }
-#modulos ul { list-style: none; padding: 0; }
 
-/* ===== Formulario ===== */
-form { max-width: 500px; }
-label { display: block; margin-top: 1rem; font-weight: 600; }
-input, select, textarea {
-  width: 100%;
-  padding: 0.5rem;
-  font: inherit;
-  color: var(--text-color);
-  background: var(--bg-color);
+/* =========================================================
+   PARTE 2 · Flexbox avanzado: tarjetas de Características
+   ========================================================= */
+#caracteristicas { padding: 32px; }
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;           /* las tarjetas bajan de línea si no caben */
+  gap: 16px;
+  margin-top: 16px;
+}
+.card {
+  flex-basis: 280px;         /* tamaño base de cada tarjeta */
+  flex-grow: 1;              /* crecen para llenar el espacio sobrante */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-top: 4px solid var(--color-accent);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
-form button { margin-top: 1rem; }
+/* Reto P2: efecto sutil al pasar el mouse */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
 
-/* ===== Pie ===== */
-footer { border-top: 1px solid var(--color-border); text-align: center; }
-.redes a { display: inline-block; margin: 0 0.4rem; }
+/* =========================================================
+   PARTE 3 · Galería + mobile-first
+   ========================================================= */
+#portafolio { padding: 32px; }
+
+.galeria {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+/* Reto P3: cada figure mantiene imagen + texto juntos con Flexbox interno */
+.galeria figure {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;               /* base móvil: 1 por fila */
+  flex-grow: 1;
+}
+.galeria img {
+  width: 100%;
+  aspect-ratio: 3 / 2;       /* todas las fotos con la misma proporción */
+  object-fit: cover;         /* recorta sin deformar */
+  border-radius: 4px;
+  transition: transform 0.3s;
+}
+/* Logro 2: la imagen crece un poco al pasar el mouse */
+.galeria figure:hover img { transform: scale(1.03); }
+.galeria figcaption {
+  font-weight: 600;
+  text-align: center;
+}
+
+/* --- Logro 1 · Testimonios (base móvil: en columna) --- */
+#testimonios { padding: 32px; }
+.nota { font-size: 0.85rem; font-style: italic; opacity: 0.8; }
+.testimonios {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+.testimonio {
+  flex-basis: 260px;
+  flex-grow: 1;
+  padding: 16px;
+  border-left: 4px solid var(--color-primary);
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+.testimonio .autor { margin-top: 8px; font-weight: 600; }
+
+/* =========================================================
+   PARTE 3.2 · Media queries mobile-first (crecen con min-width)
+   ========================================================= */
+
+/* ===== TABLET (640px en adelante) ===== */
+@media (min-width: 640px) {
+  header nav { justify-content: space-between; }  /* logo a la izquierda, menú a la derecha */
+  header nav .logo { flex-basis: auto; }          /* el logo vuelve a la misma fila */
+
+  .galeria figure {
+    width: 48%;              /* 2 por fila (el ~4% restante absorbe el gap) */
+  }
+}
+
+/* ===== ESCRITORIO (1024px en adelante) ===== */
+@media (min-width: 1024px) {
+  #hero {
+    flex-direction: row;     /* hero lado a lado (sobrescribe column) */
+    text-align: left;
+  }
+  .hero-texto { align-items: flex-start; flex: 1; }
+  #hero img { max-width: 50%; }
+
+  .galeria figure {
+    width: 23%;              /* 4 por fila */
+  }
+
+  .testimonios {
+    flex-direction: row;     /* Logro 1: en escritorio van en fila */
+    flex-wrap: wrap;
+  }
+}

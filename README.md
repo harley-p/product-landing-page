@@ -6,12 +6,18 @@ Landing page de **Pulso Training**, la aplicación web de CETEMIN Training que i
 - **Agenda automática de plazos:** hitos de cada curso y sus vencimientos.
 - **Catálogo comercial:** información de venta para asesores, con mensajes de WhatsApp.
 
-Proyecto High Potential 2026 · Laboratorio 01 de Code 201 (EnterTechSchool).
+Proyecto High Potential 2026 · Code 201 (EnterTechSchool).
+
+## Avance por laboratorio
+
+- **Lab 01:** HTML semántico, accesibilidad y formulario de contacto.
+- **Lab 02:** Flexbox (nav, hero, tarjetas, galería, footer) y diseño responsivo mobile-first con 3 breakpoints (móvil, tablet ≥640px, escritorio ≥1024px).
 
 ## Tecnologías
 
 - HTML5 semántico y accesible (alt, aria-label, label for/id)
 - CSS con variables (modo claro y oscuro)
+- Flexbox: `flex-wrap`, `flex-grow`, `flex-basis` y media queries con `min-width`
 - JavaScript básico para el botón de tema
 
 ## Demo
@@ -21,5 +27,5 @@ Proyecto High Potential 2026 · Laboratorio 01 de Code 201 (EnterTechSchool).
 
 ## Créditos
 
-- Iconos: [SVG Repo](https://www.svgrepo.com/)
+- Iconos de redes: [SVG Repo](https://www.svgrepo.com/). Iconos de características: diseño propio
 - Foto del hero: [Unsplash](https://unsplash.com/) (agregar autor)
